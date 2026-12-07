@@ -54,7 +54,11 @@ export function HistoryRowCard({ scan, onDelete }: { scan: ScanResult; onDelete:
           <Trash2 size={15} />
         </button>
       </div>
-      {open && <VerdictBanner result={scan} compact />}
+      {open && (
+        <div className="animate-slide-up">
+          <VerdictBanner result={scan} compact />
+        </div>
+      )}
     </article>
   );
 }

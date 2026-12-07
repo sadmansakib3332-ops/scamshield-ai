@@ -1,4 +1,6 @@
+import type { CSSProperties } from "react";
 import { Flag, CircleAlert } from "lucide-react";
+
 export function RedFlagsList({ flags }: { flags: string[] }) {
   return (
     <section className="result-section">
@@ -9,7 +11,7 @@ export function RedFlagsList({ flags }: { flags: string[] }) {
       {flags.length ? (
         <ul className="red-flags">
           {flags.map((flag, i) => (
-            <li key={`${i}-${flag}`}>
+            <li key={`${i}-${flag}`} style={{ "--stagger-index": i } as CSSProperties}>
               <CircleAlert size={15} />
               <span>{flag}</span>
             </li>

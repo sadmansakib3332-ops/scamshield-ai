@@ -20,10 +20,12 @@ import type { InputType, ScanResult } from "../../api/types";
 import { scansApi } from "../../api/scans";
 import { errorMessage, isMockMode } from "../../api/client";
 import { PageHeading } from "../layout/AppShell";
+import { RevealBlock } from "../motion/SpectorMotion";
 import { ScanComposer } from "./ScanComposer";
 import { ScanProgressSteps } from "./ScanProgressSteps";
 import { VerdictBanner } from "./VerdictBanner";
 import { toast } from "sonner";
+
 export function ScannerWorkspace({ notice = "" }: { notice?: string }) {
   const [content, setContent] = useState("");
   const [inputType, setInputType] = useState<InputType>("auto");
@@ -83,7 +85,7 @@ export function ScannerWorkspace({ notice = "" }: { notice?: string }) {
         <span className="preview-tag">{isMockMode ? "DEMO MODE" : "LIVE"}</span>
       </div>
       <div className="scanner-grid">
-        <div className="input-column">
+        <RevealBlock immediate className="input-column">
           <ScanComposer
             content={content}
             setContent={setContent}
@@ -94,7 +96,7 @@ export function ScannerWorkspace({ notice = "" }: { notice?: string }) {
           />
           <div className="privacy-mini">
             <div className="privacy-icon">
-              <LockKeyhole size={20} />
+              <LockKeyhole size={18} />
             </div>
             <div>
               <h3>Your content stays yours.</h3>
@@ -102,119 +104,123 @@ export function ScannerWorkspace({ notice = "" }: { notice?: string }) {
                 Sensitive details are masked before analysis. Scan records are automatically deleted
                 after 7 days.
               </p>
-              <Link to="/history">
-                You’re in control of your history <ArrowRight size={12} />
+              <Link to="/history" className="editorial-link">
+                You’re in control of your history <ArrowRight size={12} className="btn-arrow" />
               </Link>
             </div>
           </div>
-        </div>
-        <section id="verdict-region" className="panel verdict-panel" aria-live="polite">
-          <div className="result-panel-label">
-            <ScanLine size={16} />
-            <span>Your scan result</span>
-            <span className="result-status">
-              <span className="status-dot" />
-              {scan.isPending ? "Analyzing" : result ? "Analysis complete" : "Ready when you are"}
-            </span>
-          </div>
-          {scan.isPending ? (
-            <ScanProgressSteps />
-          ) : result ? (
-            <VerdictBanner result={result} />
-          ) : (
-            <div className="empty-verdict">
-              <div className="shield-visual">
-                <div className="orbit orbit-one" />
-                <div className="orbit orbit-two" />
-                <span className="orbit-node node-one" />
-                <span className="orbit-node node-two" />
-                <span className="floating-link">
-                  <Link2 size={17} />
-                </span>
-                <span className="floating-fingerprint">
-                  <Fingerprint size={20} />
-                </span>
-                <div className="shield-core">
-                  <ShieldCheck size={57} strokeWidth={1.25} />
+        </RevealBlock>
+        <RevealBlock immediate stagger={1}>
+          <section id="verdict-region" className="panel verdict-panel" aria-live="polite">
+            <div className="result-panel-label">
+              <ScanLine size={16} />
+              <span>Your scan result</span>
+              <span className="result-status">
+                <span className="status-dot status-dot-live" />
+                {scan.isPending ? "Analyzing" : result ? "Analysis complete" : "Ready when you are"}
+              </span>
+            </div>
+            {scan.isPending ? (
+              <ScanProgressSteps />
+            ) : result ? (
+              <VerdictBanner result={result} />
+            ) : (
+              <div className="empty-verdict">
+                <div className="shield-visual">
+                  <div className="orbit orbit-one" />
+                  <div className="orbit orbit-two" />
+                  <span className="orbit-node node-one" />
+                  <span className="orbit-node node-two" />
+                  <span className="floating-link">
+                    <Link2 size={17} />
+                  </span>
+                  <span className="floating-fingerprint">
+                    <Fingerprint size={20} />
+                  </span>
+                  <div className="shield-core">
+                    <ShieldCheck size={52} strokeWidth={1.3} />
+                  </div>
+                </div>
+                <span className="small-label">CLARITY STARTS HERE</span>
+                <h2>Not sure? Let’s check.</h2>
+                <p>
+                  Paste the content on the left. We’ll look for
+                  <br className="desktop-break" /> scam signals and help you make a safer choice.
+                </p>
+                <div className="empty-capabilities">
+                  <span>
+                    <Radar size={14} />
+                    Multi-source detection
+                  </span>
+                  <span>
+                    <Languages size={14} />
+                    English & বাংলা
+                  </span>
+                  <span>
+                    <LockKeyhole size={14} />
+                    Privacy-first analysis
+                  </span>
+                </div>
+                <div className="empty-tip">
+                  <CircleHelp size={15} />
+                  <span>Trust your instinct. If something feels off, check it.</span>
                 </div>
               </div>
-              <span className="small-label">CLARITY STARTS HERE</span>
-              <h2>Not sure? Let’s check.</h2>
-              <p>
-                Paste the content on the left. We’ll look for
-                <br className="desktop-break" /> scam signals and help you make a safer choice.
-              </p>
-              <div className="empty-capabilities">
-                <span>
-                  <Radar size={14} />
-                  Multi-source detection
-                </span>
-                <span>
-                  <Languages size={14} />
-                  English & বাংলা
-                </span>
-                <span>
-                  <LockKeyhole size={14} />
-                  Privacy-first analysis
-                </span>
-              </div>
-              <div className="empty-tip">
-                <CircleHelp size={15} />
-                <span>Trust your instinct. If something feels off, check it.</span>
-              </div>
-            </div>
-          )}
-        </section>
+            )}
+          </section>
+        </RevealBlock>
       </div>
-      <section className="how-section">
-        <div className="how-heading">
-          <h2>Three checks. One clearer answer.</h2>
-          <span>BUILT TO LOOK OUT FOR YOU</span>
-        </div>
-        <div className="feature-grid">
-          {[
-            {
-              icon: Fingerprint,
-              index: "01",
-              title: "Personal details, protected",
-              description:
-                "Phone numbers, OTPs, and sensitive information are masked before anything else.",
-            },
-            {
-              icon: Radar,
-              index: "02",
-              title: "Known threats, uncovered",
-              description:
-                "Suspicious links are checked against trusted threat feeds and known scam patterns.",
-            },
-            {
-              icon: Languages,
-              index: "03",
-              title: "Context, not just keywords",
-              description:
-                "Multilingual reasoning understands the message and explains the risk in your language.",
-            },
-          ].map(({ icon: Icon, index, title, description }) => (
-            <div className="feature-card" key={index}>
-              <div className="feature-top">
-                <span className="feature-icon">
-                  <Icon size={21} strokeWidth={1.6} />
-                </span>
-                <span>{index}</span>
-              </div>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <RevealBlock>
+        <section className="spector-dark-section">
+          <div className="how-heading">
+            <h2>Three checks. One clearer answer.</h2>
+            <span>BUILT TO LOOK OUT FOR YOU</span>
+          </div>
+          <div className="feature-grid">
+            {[
+              {
+                icon: Fingerprint,
+                index: "01",
+                title: "Personal details, protected",
+                description:
+                  "Phone numbers, OTPs, and sensitive information are masked before anything else.",
+              },
+              {
+                icon: Radar,
+                index: "02",
+                title: "Known threats, uncovered",
+                description:
+                  "Suspicious links are checked against trusted threat feeds and known scam patterns.",
+              },
+              {
+                icon: Languages,
+                index: "03",
+                title: "Context, not just keywords",
+                description:
+                  "Multilingual reasoning understands the message and explains the risk in your language.",
+              },
+            ].map(({ icon: Icon, index, title, description }, idx) => (
+              <RevealBlock key={index} stagger={idx} className="feature-card">
+                <div className="feature-top">
+                  <span className="feature-icon">
+                    <Icon size={20} strokeWidth={1.6} />
+                  </span>
+                  <span>{index}</span>
+                </div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </RevealBlock>
+            ))}
+          </div>
+        </section>
+      </RevealBlock>
       <div className="bottom-note">
         <div>
           <ShieldCheck size={16} />
           <span>Technology helps. Your awareness makes the difference.</span>
         </div>
-        <button type="button" onClick={() => setFaq(!faq)}>
-          What can ScamShield detect? <ChevronRight size={14} />
+        <button type="button" className="editorial-link" onClick={() => setFaq(!faq)}>
+          What can ScamShield detect? <ChevronRight size={14} className="btn-arrow" />
         </button>
       </div>
       {faq && (

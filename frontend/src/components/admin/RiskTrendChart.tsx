@@ -1,9 +1,11 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 import type { Analytics } from "../../api/types";
+import { RevealBlock } from "../motion/SpectorMotion";
+
 export function RiskTrendChart({ data }: { data: Analytics }) {
   return (
     <div className="analytics-grid">
-      <section className="panel trend-panel">
+      <RevealBlock immediate className="panel trend-panel">
         <div className="analytics-heading">
           <h2>Risk distribution</h2>
           <span className="category-tag">Last 7 days</span>
@@ -16,27 +18,22 @@ export function RiskTrendChart({ data }: { data: Analytics }) {
         <div className="chart" role="img" aria-label="Seven-day stacked risk distribution chart">
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={data.daily_trend} barSize={24}>
-              <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 5" />
+              <CartesianGrid vertical={false} stroke="#D9D9D9" strokeDasharray="3 5" />
               <XAxis
                 dataKey="day"
-                stroke="var(--muted-foreground)"
+                stroke="#262A2D"
                 tickLine={false}
                 axisLine={false}
                 fontSize={11}
               />
-              <YAxis
-                stroke="var(--muted-foreground)"
-                tickLine={false}
-                axisLine={false}
-                fontSize={11}
-                width={35}
-              />
+              <YAxis stroke="#262A2D" tickLine={false} axisLine={false} fontSize={11} width={35} />
               <Tooltip
                 contentStyle={{
-                  background: "var(--card)",
-                  borderColor: "var(--border)",
+                  background: "#FFFFFF",
+                  borderColor: "#D9D9D9",
                   borderRadius: 8,
-                  color: "var(--foreground)",
+                  color: "#262A2D",
+                  boxShadow: "none",
                 }}
               />
               <Bar
@@ -44,28 +41,28 @@ export function RiskTrendChart({ data }: { data: Analytics }) {
                 name="Low risk"
                 dataKey="low"
                 stackId="risk"
-                fill="var(--success)"
+                fill="#0000EE"
               />
               <Bar
                 isAnimationActive={false}
                 name="Medium risk"
                 dataKey="medium"
                 stackId="risk"
-                fill="var(--warning)"
+                fill="#E8D9C8"
               />
               <Bar
                 isAnimationActive={false}
                 name="High risk"
                 dataKey="high"
                 stackId="risk"
-                fill="var(--danger)"
-                radius={[4, 4, 0, 0]}
+                fill="#F94137"
+                radius={[6, 6, 0, 0]}
               />
             </BarChart>
           </ResponsiveContainer>
         </div>
-      </section>
-      <section className="panel categories-panel">
+      </RevealBlock>
+      <RevealBlock immediate stagger={1} className="panel categories-panel">
         <div className="analytics-heading">
           <h2>Top scam categories</h2>
           <span className="small-label">DETECTIONS</span>
@@ -88,7 +85,7 @@ export function RiskTrendChart({ data }: { data: Analytics }) {
             </div>
           </div>
         ))}
-      </section>
+      </RevealBlock>
     </div>
   );
 }

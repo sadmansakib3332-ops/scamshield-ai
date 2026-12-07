@@ -17,19 +17,22 @@ import { Link } from "@tanstack/react-router";
 import type { RiskLevel, ScanResult } from "../../api/types";
 import { formatLanguageLabel, isBengaliLanguage } from "../../utils/risk";
 import { formatScamCategory } from "../../utils/scamCategories";
+import { CountUp } from "../motion/SpectorMotion";
 import { ExtractedUrlChip } from "./ExtractedUrlChip";
 import { RedactedText } from "./RedactedText";
 import { RedFlagsList } from "./RedFlagsList";
 import { SafetyActionsCard } from "./SafetyActionsCard";
+
 export function RiskBadge({ risk }: { risk: RiskLevel }) {
   const Icon = risk === "high" ? ShieldAlert : risk === "medium" ? CircleAlert : ShieldCheck;
   return (
-    <span className={`risk-badge risk-${risk}`}>
+    <span className={`risk-badge risk-${risk} animate-pop`}>
       <Icon size={13} />
       {risk.toUpperCase()} RISK
     </span>
   );
 }
+
 export function VerdictBanner({
   result,
   compact = false,
@@ -59,7 +62,7 @@ export function VerdictBanner({
         <div className="verdict-banner-top">
           <RiskBadge risk={result.risk_level} />
           <span className="confidence">
-            {targetScore}% <span>confidence</span>
+            <CountUp value={targetScore} suffix="%" /> <span>confidence</span>
           </span>
         </div>
         <h2>
@@ -163,7 +166,7 @@ export function VerdictBanner({
           <Link className="report-result-button" to="/report" search={{ scan_id: result.id }}>
             <Flag size={15} />
             Report as Scam
-            <ArrowRight size={15} />
+            <ArrowRight size={15} className="btn-arrow" />
           </Link>
         )}
       </div>

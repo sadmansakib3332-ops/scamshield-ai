@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="ScamShield AI privacy-first scam and phishing detection">
+  <rect width="1200" height="630" fill="#EDF0F3"/>
+  <rect x="48" y="48" width="1104" height="534" rx="11" fill="#FFFFFF" stroke="#D9D9D9" stroke-width="2"/>
+  <rect x="96" y="104" width="44" height="44" rx="8" fill="#0000EE"/>
+  <path d="M118 114 130 119v9c0 8-7 13-12 15-5-2-12-7-12-15v-9Z" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="m112 126 4 4 8-8" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="156" y="135" fill="#262A2D" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="28" font-weight="700">ScamShield AI</text>
+  <rect x="96" y="190" width="320" height="32" rx="6" fill="#E8D9C8"/>
+  <text x="112" y="211" fill="#262A2D" font-family="Fragment Mono, monospace" font-size="13" font-weight="600">PRIVACY-FIRST SCAM DEFENSE</text>
+  <text x="96" y="294" fill="#262A2D" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="56" font-weight="700">Privacy-first scam detection,</text>
+  <text x="96" y="362" fill="#0000EE" font-family="Times New Roman, serif" font-style="italic" font-size="56">built for your protection.</text>
+  <text x="96" y="424" fill="#262A2D" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" opacity="0.75">Automatic PII masking · OpenPhish &amp; PhishTank · English &amp; বাংলা</text>
+  <rect x="96" y="478" width="236" height="48" rx="6" fill="#0000EE"/>
+  <text x="126" y="509" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="18" font-weight="600">Scan suspicious links</text>
+  <rect x="820" y="176" width="280" height="344" rx="11" fill="#262A2D"/>
+  <text x="848" y="220" fill="#E8D9C8" font-family="Fragment Mono, monospace" font-size="13">SAMPLE VERDICT</text>
+  <rect x="848" y="244" width="108" height="28" rx="6" fill="#F94137"/>
+  <text x="864" y="263" fill="#FFFFFF" font-family="Fragment Mono, monospace" font-size="13" font-weight="700">HIGH RISK</text>
+  <text x="848" y="316" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="26" font-weight="700">98% Confidence</text>
+  <text x="848" y="356" fill="#D9D9D9" font-family="Fragment Mono, monospace" font-size="14">[REDACTED_OTP]</text>
+  <text x="848" y="384" fill="#D9D9D9" font-family="Fragment Mono, monospace" font-size="14">[REDACTED_PHONE]</text>
+  <rect x="848" y="416" width="224" height="72" rx="8" fill="#FFFFFF"/>
+  <text x="864" y="446" fill="#262A2D" font-family="Fragment Mono, monospace" font-size="12">Inert Link Extraction</text>
+  <text x="864" y="468" fill="#F94137" font-family="Fragment Mono, monospace" font-size="12">bkash-verify.support</text>
+</svg>

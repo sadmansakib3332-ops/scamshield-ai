@@ -1,5 +1,7 @@
 import { ScanLine, ShieldAlert, Flag, Radar, ArrowUpRight } from "lucide-react";
 import type { Analytics } from "../../api/types";
+import { CountUp, RevealBlock } from "../motion/SpectorMotion";
+
 export function KpiCards({ data }: { data: Analytics }) {
   return (
     <div className="kpi-grid">
@@ -32,18 +34,20 @@ export function KpiCards({ data }: { data: Analytics }) {
           note: "Across connected feeds",
           color: "success",
         },
-      ].map(({ title, value, icon: Icon, note, color }) => (
-        <div className="panel kpi-card" key={title}>
+      ].map(({ title, value, icon: Icon, note, color }, idx) => (
+        <RevealBlock key={title} immediate stagger={idx} className="panel kpi-card">
           <div>
             <span>{title}</span>
             <Icon size={18} className={`text-${color}`} />
           </div>
-          <strong>{value.toLocaleString()}</strong>
+          <strong>
+            <CountUp value={value} />
+          </strong>
           <p>
             <ArrowUpRight size={13} />
             {note}
           </p>
-        </div>
+        </RevealBlock>
       ))}
     </div>
   );

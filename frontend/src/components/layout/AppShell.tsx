@@ -15,12 +15,14 @@ import {
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { isMockMode, errorMessage } from "../../api/client";
+import { KineticText } from "../motion/SpectorMotion";
 import { toast } from "sonner";
+
 export function Brand() {
   return (
     <span className="brand">
       <span className="brand-symbol">
-        <ShieldCheck size={22} strokeWidth={1.8} />
+        <ShieldCheck size={18} strokeWidth={2} />
       </span>
       <span>
         ScamShield<span className="brand-ai"> AI</span>
@@ -28,6 +30,7 @@ export function Brand() {
     </span>
   );
 }
+
 export function AppShell({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth();
   const pathname = useLocation({ select: (l) => l.pathname });
@@ -41,18 +44,24 @@ export function AppShell({ children }: { children: ReactNode }) {
       ? [{ to: "/admin" as const, name: "Admin", icon: LayoutDashboard }]
       : []),
   ];
+
   return (
     <div className="app-shell">
       <header className="topbar">
         <div className="nav-inner">
-          <Link to="/scanner" aria-label="ScamShield AI home">
+          <Link to="/scanner" aria-label="ScamShield AI home" data-cursor="brand">
             <Brand />
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
             {links.map(({ to, name, icon: Icon }) => (
-              <Link key={to} to={to} className={`nav-link ${pathname === to ? "active" : ""}`}>
-                <Icon size={16} />
-                {name}
+              <Link
+                key={to}
+                to={to}
+                className={`nav-link ${pathname === to ? "active" : ""}`}
+                data-cursor="nav"
+              >
+                <Icon size={15} />
+                <KineticText text={name} />
                 {name === "Admin" && <span className="admin-tag">ADMIN</span>}
               </Link>
             ))}
@@ -75,7 +84,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               title="Logout"
               onClick={() => void logout().catch((e) => toast.error(errorMessage(e)))}
             >
-              <LogOut size={15} />
+              <LogOut size={14} />
               <span className="logout-text">Logout</span>
             </button>
           </div>
@@ -86,7 +95,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(!mobileOpen)}
           >
-            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
         {mobileOpen && (
@@ -98,7 +107,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 onClick={() => setMobileOpen(false)}
                 className={`nav-link ${pathname === to ? "active" : ""}`}
               >
-                <Icon size={17} />
+                <Icon size={16} />
                 <span>{name}</span>
               </Link>
             ))}
@@ -112,10 +121,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           <span>Your privacy comes first. Always.</span>
         </div>
         <div className="footer-links">
-          <button type="button" onClick={() => setInfo(!info)}>
-            How it works <ArrowUpRight size={12} />
+          <button type="button" className="editorial-link" onClick={() => setInfo(!info)}>
+            How it works <ArrowUpRight size={13} className="btn-arrow" />
           </button>
-          <button type="button" onClick={() => setInfo(!info)}>
+          <button type="button" className="editorial-link" onClick={() => setInfo(!info)}>
             Privacy & security
           </button>
           <span>© 2026 ScamShield AI</span>
@@ -136,6 +145,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
 export function PageHeading({
   eyebrow,
   title,
@@ -151,16 +161,20 @@ export function PageHeading({
     <div className="page-heading">
       <div>
         <div className="eyebrow">
-          <span className="status-dot" />
+          <span className="status-dot status-dot-live" />
           {eyebrow}
         </div>
-        <h1>{title}</h1>
+        <h1>
+          <span className="spector-line-mask">
+            <span className="spector-line-inner">{title}</span>
+          </span>
+        </h1>
         <p>{description}</p>
       </div>
       <div className="page-heading-side">
         {children ?? (
           <span className="language-badge">
-            <Globe2 size={15} /> English & বাংলা <ChevronDown size={13} />
+            <Globe2 size={14} /> English & বাংলা <ChevronDown size={13} />
           </span>
         )}
       </div>

@@ -17,6 +17,7 @@ import { errorMessage } from "../api/client";
 import type { ScamReport } from "../api/types";
 import { PageHeading } from "../components/layout/AppShell";
 import { RedactedText } from "../components/scanner/RedactedText";
+import { KineticText } from "../components/motion/SpectorMotion";
 import { toast } from "sonner";
 function toReportType(inputType?: string): ScamReport["report_type"] {
   if (inputType === "url") return "url";
@@ -175,8 +176,8 @@ function Report() {
               disabled={mutation.isPending || !payload.trim()}
             >
               <Send size={16} />
-              {mutation.isPending ? "Submitting…" : "Submit report"}
-              <ArrowUpRight size={16} />
+              <KineticText text={mutation.isPending ? "Submitting…" : "Submit report"} />
+              <ArrowUpRight size={16} className="btn-arrow" />
             </button>
           </form>
         </section>

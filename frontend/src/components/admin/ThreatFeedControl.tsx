@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Radar, RefreshCw, Check, Globe2 } from "lucide-react";
 import { adminApi } from "../../api/admin";
 import { errorMessage, isMockMode } from "../../api/client";
+import { KineticText } from "../motion/SpectorMotion";
 import { toast } from "sonner";
 export function ThreatFeedControl({ syncedAt }: { syncedAt: string }) {
   const queryClient = useQueryClient();
@@ -50,7 +51,9 @@ export function ThreatFeedControl({ syncedAt }: { syncedAt: string }) {
         onClick={() => mutation.mutate()}
       >
         <RefreshCw className={mutation.isPending ? "spin" : ""} size={16} />
-        {mutation.isPending ? "Syncing threat feeds…" : "Sync PhishTank & OpenPhish Feeds"}
+        <KineticText
+          text={mutation.isPending ? "Syncing threat feeds…" : "Sync PhishTank & OpenPhish Feeds"}
+        />
       </button>
     </section>
   );

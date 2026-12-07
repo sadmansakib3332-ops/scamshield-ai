@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useState } from "react";
 import { Link, useNavigate, useHydrated } from "@tanstack/react-router";
 import {
@@ -15,7 +16,9 @@ import { toast } from "sonner";
 import { authApi } from "../../api/auth";
 import { isMockMode, errorMessage } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
+import { KineticText, RevealBlock } from "../motion/SpectorMotion";
 import { Brand } from "./AppShell";
+
 export function AuthForm({ register = false }: { register?: boolean }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -41,22 +44,38 @@ export function AuthForm({ register = false }: { register?: boolean }) {
     if (validationError) setValidationError("");
     if (mutation.isError) mutation.reset();
   };
+
   return (
     <div className="auth-page">
       <header>
-        <Brand />
+        <Link to="/" aria-label="ScamShield AI home">
+          <Brand />
+        </Link>
         <span className="small-label">YOUR PERSONAL SCAM DEFENSE</span>
       </header>
       <main className="auth-main">
-        <section className="auth-story">
+        <RevealBlock immediate className="auth-story">
           <span className="eyebrow">
-            <span className="status-dot" />
+            <span className="status-dot status-dot-live" />
             SAFER DIGITAL LIFE
           </span>
           <h1>
-            A little doubt.
-            <br />
-            <span>A lot of protection.</span>
+            <span className="spector-line-mask">
+              <span
+                className="spector-line-inner"
+                style={{ "--stagger-index": 0 } as CSSProperties}
+              >
+                A little doubt.
+              </span>
+            </span>
+            <span className="spector-line-mask">
+              <span
+                className="spector-line-inner"
+                style={{ "--stagger-index": 1 } as CSSProperties}
+              >
+                <span>A lot of protection.</span>
+              </span>
+            </span>
           </h1>
           <p>
             Scams are getting smarter.
@@ -64,20 +83,20 @@ export function AuthForm({ register = false }: { register?: boolean }) {
             So can your second opinion.
           </p>
           <div className="auth-shield">
-            <ShieldCheck size={100} strokeWidth={1} />
+            <ShieldCheck size={72} strokeWidth={1.2} />
           </div>
           <div className="auth-points">
             <span>
-              <LockKeyhole size={17} />
+              <LockKeyhole size={16} />
               Privacy-first, always
             </span>
             <span>
-              <Languages size={17} />
+              <Languages size={16} />
               Made for English & বাংলা
             </span>
           </div>
-        </section>
-        <section className="panel auth-card">
+        </RevealBlock>
+        <RevealBlock immediate stagger={1} className="panel auth-card">
           <div className="auth-tabs">
             <Link to="/login" className={!register ? "active" : ""}>
               Sign in
@@ -200,9 +219,12 @@ export function AuthForm({ register = false }: { register?: boolean }) {
               type="submit"
               className="primary-button"
               disabled={!hydrated || mutation.isPending}
+              data-cursor="cta"
             >
-              {mutation.isPending ? "Please wait…" : register ? "Create account" : "Sign in"}
-              <ArrowRight size={17} />
+              <KineticText
+                text={mutation.isPending ? "Please wait…" : register ? "Create account" : "Sign in"}
+              />
+              <ArrowRight size={16} className="btn-arrow" />
             </button>
           </form>
           {isMockMode && (
@@ -227,7 +249,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
                 }}
               >
                 Enter demo workspace
-                <ArrowUpRight size={15} />
+                <ArrowUpRight size={15} className="btn-arrow" />
               </button>
               <details>
                 <summary>Demo sign-in credentials</summary>
@@ -243,7 +265,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
             <ShieldCheck size={14} />
             Your information. Your control.
           </div>
-        </section>
+        </RevealBlock>
       </main>
       <footer className="auth-footer">© 2026 ScamShield AI · CSE4104 Project</footer>
     </div>

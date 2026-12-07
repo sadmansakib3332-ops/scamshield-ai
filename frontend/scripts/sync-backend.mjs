@@ -24,9 +24,11 @@ export function syncBackend(frontendDir) {
 
   cpSync(builtIndex, resolve(backendPublicDir, "spa.html"));
 
-  const builtFavicon = resolve(outputPublicDir, "favicon.svg");
-  if (existsSync(builtFavicon)) {
-    cpSync(builtFavicon, resolve(backendPublicDir, "favicon.svg"));
+  for (const staticFile of ["favicon.svg", "og-image.svg"]) {
+    const builtStatic = resolve(outputPublicDir, staticFile);
+    if (existsSync(builtStatic)) {
+      cpSync(builtStatic, resolve(backendPublicDir, staticFile));
+    }
   }
 
   console.log(`Synced frontend SPA build to ${backendPublicDir}`);

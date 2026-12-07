@@ -14,7 +14,9 @@ import {
 } from "lucide-react";
 import type { InputType } from "../../api/types";
 import { samples } from "../../utils/risk";
+import { KineticText } from "../motion/SpectorMotion";
 import { toast } from "sonner";
+
 export function ScanComposer({
   content,
   setContent,
@@ -130,10 +132,11 @@ export function ScanComposer({
           className="primary-button analyze-button"
           onClick={onScan}
           disabled={loading || !content.trim() || tooLong}
+          data-cursor="cta"
         >
-          <Sparkles size={17} />
-          {loading ? "Analyzing your content…" : "Analyze for Scams"}
-          <ArrowRight size={17} />
+          <Sparkles size={16} />
+          <KineticText text={loading ? "Analyzing your content…" : "Analyze for Scams"} />
+          <ArrowRight size={16} className="btn-arrow" />
         </button>
         <div className="samples">
           <span className="small-label">JUST EXPLORING? TRY A SAMPLE</span>
@@ -154,12 +157,13 @@ export function ScanComposer({
         </div>
       </div>
       <div className="composer-footer">
-        <span className="status-dot" />
+        <span className="status-dot status-dot-live" />
         <span>No judgment. No data sharing. Just clarity.</span>
       </div>
     </section>
   );
 }
+
 function ScanIcon() {
-  return <WandSparkles size={20} />;
+  return <WandSparkles size={18} />;
 }

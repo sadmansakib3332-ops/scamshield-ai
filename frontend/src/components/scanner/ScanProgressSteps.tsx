@@ -7,7 +7,7 @@ export function ScanProgressSteps() {
     return () => clearInterval(timer);
   }, []);
   return (
-    <div className="progress-panel" role="status">
+    <div className="progress-panel animate-fade-in" role="status">
       <div className="scanning-orb">
         <Radar size={36} />
       </div>
