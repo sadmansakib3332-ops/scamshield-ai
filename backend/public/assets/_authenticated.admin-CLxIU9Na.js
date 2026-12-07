@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-Cx0BB4qO.js";import{r as t}from"./client-lhbf1Wxc.js";var n=e(),r=({error:e})=>(0,n.jsx)(`p`,{children:t(e)});export{r as errorComponent};

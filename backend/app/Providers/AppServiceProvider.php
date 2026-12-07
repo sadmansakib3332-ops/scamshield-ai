@@ -3,10 +3,12 @@
 namespace App\Providers;
 
 use Carbon\CarbonImmutable;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureRateLimiting();
     }
 
     /**
@@ -36,15 +39,31 @@ class AppServiceProvider extends ServiceProvider
         DB::prohibitDestructiveCommands(
             app()->isProduction(),
         );
+    }
 
-        Password::defaults(fn (): ?Password => app()->isProduction()
-            ? Password::min(12)
-                ->mixedCase()
-                ->letters()
-                ->numbers()
-                ->symbols()
-                ->uncompromised()
-            : null,
-        );
+    protected function configureRateLimiting(): void
+    {
+        RateLimiter::for('scans', function (Request $request): Limit {
+            $user = $request->user();
+            $key = $user !== null ? (string) $user->id : (string) $request->ip();
+
+            return Limit::perMinute(20)
+                ->by($key)
+                ->response(function () {
+                    return response()->json([
+                        'message' => 'Too many scan requests. Please wait before scanning again.',
+                    ], 429);
+                });
+        });
+
+        RateLimiter::for('auth', function (Request $request): Limit {
+            return Limit::perMinute(10)
+                ->by((string) $request->ip())
+                ->response(function () {
+                    return response()->json([
+                        'message' => 'Too many authentication attempts. Please wait a moment and try again.',
+                    ], 429);
+                });
+        });
     }
 }

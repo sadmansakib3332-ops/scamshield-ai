@@ -1,0 +1,107 @@
+services:
+  - type: web
+    name: scamshield-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: .output/public
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false
+      - key: VITE_USE_MOCK_API
+        value: "false"
+
+  - type: web
+    name: scamshield-api
+    runtime: php
+    rootDir: backend
+    plan: free
+    healthCheckPath: /up
+    buildCommand: composer install --no-dev --optimize-autoloader && php artisan config:cache && php artisan route:cache
+    startCommand: php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=$PORT
+    envVars:
+      - key: APP_NAME
+        value: ScamShield AI
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_DATABASE
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_CHARSET
+        value: utf8mb4
+      - key: DB_COLLATION
+        value: utf8mb4_unicode_ci
+      - key: DB_PERSISTENT
+        value: "false"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_GUARD_MODEL
+        value: meta-llama/llama-prompt-guard-2-86m
+      - key: GROQ_PRIMARY_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_FALLBACK_MODEL
+        value: openai/gpt-oss-20b
+      - key: GOOGLE_SAFE_BROWSING_API_KEY
+        sync: false
+      - key: SAFE_BROWSING_ENABLED
+        value: "true"
+      - key: PHISHTANK_FEED_URL
+        sync: false
+      - key: OPENPHISH_FEED_URL
+        value: https://openphish.com/feed.txt
+
+  - type: cron
+    name: scamshield-cron
+    runtime: php
+    rootDir: backend
+    schedule: "0 * * * *"
+    buildCommand: composer install --no-dev --optimize-autoloader
+    startCommand: php artisan scans:prune-expired && php artisan threat-feeds:sync
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        sync: false
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_DATABASE
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_CHARSET
+        value: utf8mb4
+      - key: DB_COLLATION
+        value: utf8mb4_unicode_ci
+      - key: DB_PERSISTENT
+        value: "false"
+      - key: PHISHTANK_FEED_URL
+        sync: false
+      - key: OPENPHISH_FEED_URL
+        value: https://openphish.com/feed.txt

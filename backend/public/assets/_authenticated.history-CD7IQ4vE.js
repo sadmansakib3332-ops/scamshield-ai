@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-Cx0BB4qO.js";import{r as t}from"./client-lhbf1Wxc.js";var n=e(),r=({error:e})=>(0,n.jsxs)(`div`,{className:`info-panel`,children:[t(e),(0,n.jsx)(`button`,{type:`button`,onClick:()=>window.location.reload(),children:`Retry`})]});export{r as errorComponent};

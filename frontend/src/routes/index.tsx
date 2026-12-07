@@ -1,7 +1,6 @@
-import { createFileRoute, useNavigate, useHydrated } from "@tanstack/react-router";
-import { useEffect } from "react";
-import { useAuth } from "../context/AuthContext";
-import { Brand } from "../components/layout/AppShell";
+import { createFileRoute } from "@tanstack/react-router";
+import { LandingPage } from "../components/layout/LandingPage";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -13,21 +12,5 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: Home,
+  component: LandingPage,
 });
-function Home() {
-  const { user, authReady } = useAuth();
-  const navigate = useNavigate();
-  const hydrated = useHydrated();
-  useEffect(() => {
-    if (hydrated && authReady) {
-      void navigate({ to: user ? "/scanner" : "/login", replace: true });
-    }
-  }, [hydrated, authReady, user, navigate]);
-  return (
-    <div className="loading-home">
-      <Brand />
-      <p>Opening your secure workspace…</p>
-    </div>
-  );
-}

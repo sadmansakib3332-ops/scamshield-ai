@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-Cx0BB4qO.js";var t=e();function n({text:e}){let n=e.split(/(\[REDACTED_[A-Z0-9_]+\])/g);return(0,t.jsx)(t.Fragment,{children:n.map((e,n)=>/^\[REDACTED_[A-Z0-9_]+\]$/.test(e)?(0,t.jsx)(`code`,{className:`pii-token`,children:e},`${n}-${e}`):(0,t.jsx)(`span`,{children:e},n))})}export{n as t};
