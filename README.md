@@ -27,3 +27,23 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## ScamShield AI frontend
+
+The frontend includes scanner, history, reporting, login, registration, and admin screens. This project uses React 19, TypeScript, TanStack Start/Router, TanStack Query, Axios, Tailwind 4, and Lucide. TanStack Router replaces the originally requested React Router to preserve the hosting platform.
+
+### Preview mode
+
+Without VITE_API_BASE_URL, mock mode is enabled and opens a sample administrator workspace. All names, analytics, reports, threat indicators, and verdicts are illustrative. Mock data is held in browser memory and resets on page reload; it is not real authentication, AI inference, or threat intelligence. The token is stored locally for the Laravel bearer contract.
+
+Demo login: alex@scamshield.ai / ScamShield123! (public sample credentials, never production credentials). New mock accounts receive only the user role.
+
+### Connecting Laravel
+
+Set VITE_API_BASE_URL to your deployed HTTPS Laravel URL ending in /api/v1 and VITE_USE_MOCK_API=false. Restart development after changing environment settings. The fallback localhost API cannot be reached by other visitors. Laravel must allow the app origin through CORS and accept Authorization: Bearer tokens. All API wrappers follow the uploaded endpoint contract.
+
+Laravel must enforce authenticated ownership, role authorization, input validation, PII masking before persistence/inference, seven-day expiration and scheduled deletion, safe AI processing, and threat-feed moderation. Frontend guards are not a security boundary. No Cloud service or AI provider has been configured. Live API, AI, retention jobs, and external feed integration remain unverified until the Laravel service is supplied.
+
+### Checks
+
+Run bun run test --maxWorkers=2. Rule tests cover Bengali detection, phone/OTP/email masking, blocklist overrides, prompt manipulation flags, and seven-day timestamps. Browser checks cover scans, history, reporting, administration, and mobile layouts.

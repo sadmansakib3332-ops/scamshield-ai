@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## ScamShield architecture
+- Keep TanStack Start file routes and the existing root Query provider; the hosting stack does not support replacing its router.
+- External Laravel is the authoritative live service; use typed Axios wrappers in src/api and preserve /api/v1 data envelopes. Never treat preview analysis as real AI or threat intelligence.
+- Browser bearer sessions make authenticated routes client-only; validate /auth/me before loaders, and let Laravel enforce authorization on every live endpoint. Never trust a role stored locally.
+- Mock fixtures are ephemeral, browser-only, isolated per scan owner, and explicitly labeled; real records persist only in Laravel.
+- Use src/utils/risk.ts for deterministic preview analysis and masking; keep user-rule tests in src/test.
+- Render extracted links as inert code with copy controls, and model output as plain text to avoid phishing navigation and HTML injection.
+- Use semantic oklch tokens in src/styles.css; Inter/Noto Sans Bengali for UI and JetBrains Mono for URLs and PII tokens.
+- Search filters, pagination, and admin tabs use typed optional URL fields; hand-written validation avoids the installed Zod adapter's incompatible fallback types.
+- Keep reusable UI grouped under src/components/{layout,scanner,history,admin}, and account state under src/context; route files own page composition.
