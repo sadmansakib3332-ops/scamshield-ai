@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## ScamShield architecture
+
 - Keep TanStack Start file routes and the existing root Query provider; the hosting stack does not support replacing its router.
 - External Laravel is the authoritative live service; use typed Axios wrappers in src/api and preserve /api/v1 data envelopes. Never treat preview analysis as real AI or threat intelligence.
 - Browser bearer sessions make authenticated routes client-only; validate /auth/me before loaders, and let Laravel enforce authorization on every live endpoint. Never trust a role stored locally.

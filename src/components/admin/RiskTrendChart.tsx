@@ -39,8 +39,20 @@ export function RiskTrendChart({ data }: { data: Analytics }) {
                   color: "var(--foreground)",
                 }}
               />
-              <Bar isAnimationActive={false} name="Low risk" dataKey="low" stackId="risk" fill="var(--success)" />
-              <Bar isAnimationActive={false} name="Medium risk" dataKey="medium" stackId="risk" fill="var(--warning)" />
+              <Bar
+                isAnimationActive={false}
+                name="Low risk"
+                dataKey="low"
+                stackId="risk"
+                fill="var(--success)"
+              />
+              <Bar
+                isAnimationActive={false}
+                name="Medium risk"
+                dataKey="medium"
+                stackId="risk"
+                fill="var(--warning)"
+              />
               <Bar
                 isAnimationActive={false}
                 name="High risk"
